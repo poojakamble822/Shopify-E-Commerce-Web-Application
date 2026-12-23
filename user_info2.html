@@ -1,0 +1,23 @@
+{% extends 'Base2.html' %}
+{% block title %}
+<title xmlns="http://www.w3.org/1999/html">user</title>
+{% endblock %}
+{% block body %}<br><br>
+<center ><div style="width:40%;background-color:#e8e8e8"><br>
+  <h5 style="text-transform: uppercase;">{{profile.First_name}}&nbsp{{profile.Last_name}}</h5>
+<table style="text-align:center;">
+  <tr>
+    <th>ID</th><td>{{user.id}}</td>
+  </tr>
+  <tr><th >First Name</th><td>{{profile.First_name}}</td></tr>
+  <tr><th>Last Name</th><td>{{profile.Last_name}}</td></tr>
+  <tr><th>Contact_num</th><td>{{profile.Contact_num}}</td></tr>
+  <tr><th>Gender</th><td>{{profile.Gender}}</td></tr>
+  <tr><th>Address</th><td>{{profile.address}}</td></tr>
+  <tr><th>Email</th><td>{{user.email}}</td></tr>
+  <tr><th>Username</th><td>{{user.username}}</td></tr>
+  <tr><th>Last Login</th><td>{{user.last_login}}</td></tr>
+  <tr><th>Date Joined</th><td>{{user.date_joined}}</td></tr><br><br>
+</table><br><br></div></center>
+
+{% endblock %}

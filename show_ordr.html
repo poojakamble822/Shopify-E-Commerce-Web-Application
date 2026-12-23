@@ -1,0 +1,98 @@
+{% extends 'Base.html' %}
+{% load static %}
+    {% block title%}
+    <title>buy now</title>
+    {% endblock %}
+{% block body %}
+<br>
+<h5 style="text-align:center">Hi {{user.username}}, Here is your orders!</h5><br>
+<div class="container-fluid mt3">
+<div class="row">
+ <div id="products" class="col-lg-8 mx-auto">
+    <div class="row mx-auto">
+<table style="width:80%;margin-left:100px">
+    {% for object in obj %}
+    <tr>
+        <td><b>{{object.product.Product_name}}({{object.Quantity}})</b></td>
+        <td><img src="{{object.product.Image.url}}" width="100" height="100"></td>
+        <td><a href="{% url 'delete_or' object.id %}"><button class="btn btn-warning">Cancel</button></a></td>
+    </tr>
+    <tr>
+        <td>Order Date- {{object.date}}</td>
+    </tr>
+     <tr>
+        <td><b>Total- </b>₹ {{object.Total_price}}/-</td>
+    </tr>
+    <tr>
+        <td><hr></td>
+        <td><hr></td>
+        <td><hr></td>
+    </tr>
+    {% endfor %}
+</table>
+    </div></div>
+<div class="col-lg-4 mx-auto">
+    <b>Shipping Address-</b><br>
+   Name -: {{profile.First_name}}
+    {{profile.Last_name}}<br>
+    Phone -: {{profile.Contact_num}}<br>
+Address -: {{profile.address.House_no}},
+    {{profile.address.Area_name}}
+    {{profile.address.street_name}},<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{profile.address.city}}
+    {{profile.address.Area_pin}}
+<h5><hr></h5>
+    <div><b>Your Ordered Items are-</b><br>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Amount</th>
+    </tr>
+     {% for i in ob %}
+    <tr>
+        <td>{{i.product.Product_name}}</td>
+        <td style="text-align:center">{{i.Quantity}}</td>
+        <td >₹ {{i.Total_price}}/-</td>
+    </tr>
+    {% endfor %}
+<tr ><td colspan="3"><hr></td></tr>
+    <tr>
+        <td colspan="2"><b>Total Billing Amount:-</b></td>
+        <td style="text-align:center">₹ {{ob_price}}/-</td>
+    </tr>
+</table>
+    </div>
+    <h5><hr></h5>
+
+    <form method="post">
+    {% csrf_token %}
+        <a href="{% url 'delete__all_or' %}" class="btn btn-danger">Clear All Orders</a>&nbsp;
+        <button class="btn btn-success" type="submit" id="pay">Payment</button>&nbsp;
+        </form></span>
+  <br>
+     <img src="{% static '125.png' %}" style="width:100%;height:160px">
+    <h5 style="font-family:s;font-style:oblique;color:red;text-align:center">Happy Shopping</h5>
+</div>
+</div></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+    "key": "{{razorpay_key}}",
+    "amount": "{{razorpay_order.amount}}",
+    "currency": "INR",
+    "name": "shopify",
+    "description": "Test Transaction",
+    "order_id": "{{razorpay_order.id}}",
+    "callback_url": "{% url 'payment-status' %}",
+    "prefill": {"name": "user888"},
+    "theme": {"color": "#2BA977"}
+      };
+  var rzp1 = new Razorpay(options);
+  document.getElementById('pay').onclick = function (e) {
+    rzp1.open();
+    e.preventDefault();
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'Base.html' %}
+    {% block title%}
+    <title>customer view</title>
+    {% endblock %}
+{% block body %}
+
+
+
+<center><h6 style="color:red">{{msg}}</h6></center>
+<h5 style="text-align:center">All {{ct}} Products</h5>
+<center>E-commerce (electronic commerce) is the activity of electronically buying or selling of products on
+    online services or over the Internet.<br> We have this lot of range of products with all categories like
+electronics, electricals, and many more....</center>
+<br>
+<div class="container-fluid mt3">
+<div class="row">
+    <div class="col-lg-2 mx-auto">
+        <div class="list-group">
+           <h6>Sort By Price :</h6>
+            <a class="list-group-item" href="{% url 'hightol' %}">High to Low</a><br>
+            <a class="list-group-item" href="{% url 'lowth' %}">Low to High</a>
+        </div><br>
+        <div class="list-group">
+            <h6>Filter by Price :</h6>
+            <form action="{% url 'maxtomn' %}">
+           <a class="list-group-item"> <input style="border:none;width:90%" class="" type="number" name="min" placeholder="Min. Price"></a>
+            <span style="font-weight:bold">To</span><br>
+           <a class="list-group-item"> <input style="border:none;width:90%" class="" type="number" name="max" placeholder="Max. Price"></a><br>
+                <input type="submit" value="Find"></form>
+        </div>
+    </div>
+
+<div id="products" class="col-lg-10 mx-auto">
+<div class="row mx-auto">
+  {% for i in ob %}
+<div class="card mx-auto mb-3" style="width: 13rem;">
+ <a href="{% url 'prdinfo' i.id %}"> <img class="card-img-top" src="{{i.Image.url}}" height="170px" alt="Card image cap"></a>
+  <div class="card-body">
+    <h6 class="card-title">{{i.Product_name}}</h6>
+    <h6 class="card-title">₹ {{i.Price}} /-</h6>
+    <p class="card-title">{{i.Category}}</p>
+{% if i.id in l %}
+   <a href="{% url 'show_cart' %}" class="btn btn-success btn-block">Go to Cart</a>
+      {% else %}
+   <a href="{% url 'add_cart' i.id %}" class="btn btn-primary btn-block">Add to Cart</a>
+      {% endif %}
+<!--    <a href="#" class="btn btn-success btn-sm">Buy Now</a></span>-->
+  </div>
+</div>
+{% endfor %}</div></div></div></div>
+
+{% if ob.has_other_pages %}
+  <ul class="pagination" style="margin-left:650px;font-size:20px">
+    {% if ob.has_previous %}
+      <li><a href="?page={{ ob.previous_page_number }}">&laquo;</a></li>
+    {% else %}
+      <li class="disabled"><span>&laquo;</span></li>
+    {% endif %}
+    {% for i in ob.paginator.page_range %}
+      {% if ob.number == i %}
+      &nbsp;  <li class="active"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+      {% else %}
+       &nbsp; <li><a href="?page={{ i }}">{{ i }}</a></li>
+      {% endif %}
+    {% endfor %}
+    {% if ob.has_next %}
+     &nbsp; <li><a href="?page={{ ob.next_page_number }}">&raquo;</a></li>
+    {% else %}
+      <li class="disabled"><span>&raquo;</span></li>
+    {% endif %}
+  </ul>
+{% endif %}
+{% endblock %}

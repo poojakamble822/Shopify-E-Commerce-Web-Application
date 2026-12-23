@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTMLtoPDf</title>
+</head>
+<body>
+
+   <b>Shipping Address-</b><br>
+
+   Name -: {{profile.First_name}}
+    {{profile.Last_name}}<br>
+    Phone -: {{profile.Contact_num}}<br>
+Address -: {{profile.address.House_no}},
+    {{profile.address.Area_name}}
+    {{profile.address.street_name}},<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{profile.address.city}}
+    {{profile.address.Area_pin}}
+<h5>------------------------------------------------</h5>
+<b>Your Ordered Items are-</b><br><br>
+  <table border="1px">
+        <tr>
+            <th>Product Name</th>
+            <th>Product Quantity</th>
+            <th>Product Total Price</th>
+        </tr>
+        {% for object in ob %}
+        <tr>
+            <td> {{object.product.Product_name}}</td>
+            <td>{{object.Quantity}}</td>
+            <td>{{object.Total_price}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h5>------------------------------------------------</h5>
+   <h4>Total Billing Amount = {{obprice}}/-</h4>
+
+<br><br><br><br><br><br><br><br><br>
+Authorise Person-<br>
+(SHIVAJI SAWANT)
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends 'Base.html' %}
+{% load static %}
+    {% block title%}
+    <title>buy now</title>
+    {% endblock %}
+{% block body %}
+<br>
+<h5 style="text-align:center">Hi {{user.username}}, Here is your orders History!</h5><br>
+<center>
+    <h6 style="background-color:white;width:30%;height:25px; text-align:center"><a href="{% url 'showorders' %}">Checkout for Incomplete orders!</a></h6></center>
+<div class="container-fluid mt3">
+<div class="row">
+ <div id="products" class="col-lg-9 mx-auto">
+    <div class="row mx-auto">
+<table style="width:80%;margin-left:100px">
+    {% for object in ob %}
+    <tr>
+        <td><b>{{object.product.Product_name}}({{object.Quantity}})</b></td>
+        <td><img src="{{object.product.Image.url}}" width="100" height="100"></td>
+        <td>Order ID-<b>{{object.razorpay_order_id}}</b></td>
+
+        {% if object.status in pen %}
+          <td><b class="btn btn-danger">{{object.status}}</b></td>
+        {% elif object.status in aen %}
+        <td><b class="btn btn-warning">{{object.status}}</b></td>
+        {% elif object.status in ten %}
+        <td><b class="btn btn-primary">{{object.status}}</b></td>
+        {% else %}
+          <td><b class="btn btn-success">{{object.status}}</b></td>
+        {% endif %}
+
+        <td><b><a href="{% url 'invoice' object.id %}" class="btn btn-dark">Invoice</a></b></td>
+
+
+    </tr>
+    <tr>
+        <td>Order Date- {{object.date}}</td>
+        <td></td>
+
+        <td></td>
+
+    </tr>
+    <tr>
+        <td>Category- {{object.product.Category}}</td>
+        <td></td>
+<td></td>
+        <td></td>
+    </tr>
+     <tr>
+        <td>Price- {{object.product.Price}}/-</td>
+        <td><b>Total-</b> {{object.Total_price}}/-</td>
+    </tr>
+    <tr>
+        <td><hr></td>
+        <td><hr></td>
+        <td><hr></td>
+        <td><hr></td>
+        <td><hr></td>
+    </tr>
+    {% endfor %}
+</table></div></div>
+
+</div></div>
+{% endblock %}

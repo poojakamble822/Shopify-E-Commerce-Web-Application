@@ -1,0 +1,26 @@
+{% extends 'Base2.html' %}
+{% block title %}
+    <title>product</title>
+{% endblock %}
+{% block body %}
+{% load crispy_forms_tags %}
+<center><h5 style="font-weight:bold">{{text}}</h5>
+    <p>You can add or update information about a product such as its price, variants,
+        and availability from the Products page in the seller account.<br>Add new product or you can update product on this page!</p><br>
+</center>
+    <form method="post" enctype="multipart/form-data" style="width:35%;background-color:#e8e8e8;margin-left:450px"><br>
+  {% csrf_token %}
+ <div style="margin-left:140px"> {{form|crispy}}<br>
+     {% for msg in messages %}
+     {{msg}}
+     {% endfor %}
+
+<input type="submit" value={{text}} class="btn btn-primary" onclick="stalt()"></div><br><br>
+</form>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+ <script>
+ function stalt(){
+         swal("Good job!", "You clicked the button!", "success");
+        }
+     </script><br>
+{% endblock %}

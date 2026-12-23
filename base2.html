@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    {% load crispy_forms_tags %}
+    <meta charset="UTF-8">
+       {% block title%}
+    title
+    {% endblock %}
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/fontawesome.min.css">-->
+<script src="https://kit.fontawesome.com/e3976f3a60.js" crossorigin="anonymous"></script>
+    <style>
+    #nav1{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1;
+    }
+
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-sm navbar-light bg-light" id="nav1">
+  <ul class="navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'home2' %}" style="color:black ;font-size: 150%"><b><i class="fab fa-shopify"></i> Shopify</b></a>
+    </li></ul>&nbsp&nbsp&nbsp&nbsp
+  <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="{% url 'show' %}" style="font-weight:bold;color:black">Products <i class="fas fa-home"></i></a></li>&nbsp;&nbsp;&nbsp;
+      <li class="nav-item"><a class="nav-link" href="{% url 'prdct' %}" style="font-weight:bold;color:black">Add <i class="fas fa-plus-square"></i></a></li>
+    </ul>
+    <ul class="nav navbar-nav ml-auto">
+       {% if user.is_authenticated %}
+      <li class="nav-item"><a class="nav-link" style="color:blue;" href="{% url 'user_info2' %}"><span style="font-weight:bold;" id="up"> {{user.username}}</span> <i class="fas fa-user-circle"></i></a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}" style="color:red;">Logout <i class="fas fa-sign-out-alt"></i></a></li>
+      {% else %}
+      <li><a class="nav-link" href="{% url 'seller_reg' %}" style="color:red;"> Sign Up<i class="fas fa-user-plus"></i></a></li>
+      <li><a class="nav-link" href="{% url 'sinin' %}" style="color:blue;"> Login<i class="fas fa-sign-in-alt"></i></a></li>
+        {% endif %}
+    </ul>
+  </div>
+</nav>
+<br><br><br><br>
+{% block body %}
+body
+{% endblock %}<br><br>
+<div style="position: fixed;
+   left: 0;
+   bottom: 0;
+   width: 100%;
+   background-color: #dedcd7;
+   color: black;
+   text-align: center;
+font-weight:bold">Privacy Policy | All Rights Reserved: Aditya Thombare @ 2021,Pune</div>
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+{% load sweetify %}
+{% sweetify %}
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'Base2.html' %}
+{% block title %}
+    <title>register</title>
+{% endblock %}
+{% block body %}
+{% load crispy_forms_tags %}<br>
+<center><h5>Complete profile First!</h5></center>
+<form method="post" style="width:30%;margin-left:500px ;" class="jumbotron">
+    {% csrf_token %}
+    {{form|crispy}}
+<br>{% for msg in messages %}
+    <div style="color:red">{{msg}}*</div>
+    {% endfor %}
+<input type="submit" class="btn btn-primary" value="Done"><br>
+
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'Base.html' %}
+{% block title %}
+    <title>sinin</title>
+{% endblock %}
+{% block body %}
+<br>
+<center><h5>Login Here</h5><br>
+<form method="post" style="width:32%;margin-left:30px;background-color:#e8e8e8" >
+    {% csrf_token %}<br>
+   Username: <input type="text" name="username1"><br><br>
+   Password: <input type="password" name="password1"><br><br>
+    {% for msg in messages %}
+    <h6 style="color:red">{{msg}}</h6>
+    {% endfor %}
+    <input type="submit" value="Sign In" class="btn btn-primary">&nbsp;&nbsp&nbsp&nbsp
+    <a href="{% url 'password_reset' %}">Forgot Password?</a><br><br>
+</form></center>
+{% endblock %}

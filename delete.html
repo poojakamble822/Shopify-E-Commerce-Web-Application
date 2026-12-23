@@ -1,0 +1,13 @@
+{% extends 'Base2.html' %}
+{% block title %}
+    <title>delete</title>
+{% endblock %}
+{% block body %}<br><br>
+<center>
+<form method="post" style="width:100%;margin-left:30px">
+  {% csrf_token %}
+    Surely you want to delete <strong>{{ob.Product_name}}</strong> of price <strong>{{ob.Price}}</strong> ??<br><br>
+    <input type="submit" value="Delete" class="btn btn-danger">
+    <a href="{% url 'show' %}" class="btn btn-success">Cancel</a>
+</form></center>
+{% endblock %}

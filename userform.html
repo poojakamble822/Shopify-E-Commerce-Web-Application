@@ -1,0 +1,19 @@
+{% extends 'Base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}
+    <title>register</title>
+{% endblock %}
+{% block body %}
+<br>
+<center><h5>Register Here</h5></center>
+<form method="post" style="width:30%;margin-left:500px;" class="jumbotron">
+    {% csrf_token %}
+    {{form|crispy}}
+<br>{% for msg in messages %}
+    <div style="color:red">{{msg}}*</div>
+    {% endfor %}
+<input type="submit" class="btn btn-primary" value="Register">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="{% url 'sinin' %}" class="btn btn-success">Have Account?</a><br>
+
+</form>
+{% endblock %}

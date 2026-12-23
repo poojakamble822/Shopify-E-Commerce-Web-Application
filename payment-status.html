@@ -1,0 +1,16 @@
+{% extends 'Base.html' %}
+{% load static %}
+    {% block title%}
+    <title>pay status</title>
+{% endblock %}
+{% block body %}
+<br><br>
+<center>
+{% if status %}
+<h6>Payment Successfully received and order is placed!</h6>
+To see order history  <a href="{% url 'order_histroy' %}">click here!</a>
+{% else %}
+<h6>Sorry, Payment Failed!!. Please try again!</h6>
+Pay Again<a href="{% url 'showorders' %}">click here!</a>
+{% endif %}</center>
+{% endblock %}

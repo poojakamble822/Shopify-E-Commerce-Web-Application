@@ -1,0 +1,15 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}
+<title xmlns="http://www.w3.org/1999/html">user</title>
+{% endblock %}
+{% block body %}<br><br>
+
+
+<center><h5>Hey <span style="text-transform: uppercase;">{{user.username}}</span>, your cart is empty!</h5><br>
+  <p>Add some items and try again, we will show them here!</p>
+  <img src="{% static 'emptycart.png' %}" height="300px">
+</center>
+
+
+{% endblock %}

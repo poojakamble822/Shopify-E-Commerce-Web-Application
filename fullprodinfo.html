@@ -1,0 +1,32 @@
+{% extends 'Base.html' %}
+    {% block title%}
+    <title>customer view</title>
+    {% endblock %}
+{% block body %}<br>
+<div class="container-fluid mt3" style="width:60%;border-style: groove;" >
+<div class="row">
+<div class="col-lg-4 mx-auto">
+    <img src="{{crt.Image.url}}" height="270px">
+    <div style="display:flex;align-items:center">
+{% if crt.id in l %}
+   <a href="{% url 'show_cart' %}" class="btn btn-success btn-block">Go to Cart</a>
+      {% else %}
+   <a href="{% url 'add_cart' crt.id %}" class="btn btn-primary btn-block">Add to Cart</a>
+      {% endif %}</div><br>
+
+</div>
+
+    <div class="col-lg-5 mx-auto"><br>
+        <div><b>{{crt.Product_name}}</b> ({{crt.Category}})</div>
+        RS. <b>{{crt.Price}} /- </b><br>
+        <b>Description:</b>
+    <p>A product description is the marketing copy used to
+        describe a product's value proposition to potential customers. ...
+        It's no wonder they are worried — the quality of a product descri
+        ption can make or break a sale, especially if it doesn't include the inf
+        ormation a shopper needs to make a purchase decision.</p>
+
+</div>
+
+</div></div><br>
+{% endblock %}

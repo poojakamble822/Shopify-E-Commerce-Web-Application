@@ -1,0 +1,68 @@
+{% extends 'Base.html' %}
+    {% block title%}
+    <title>customer view</title>
+    {% endblock %}
+{% block body %}<br>
+
+<h5 style="text-align:center">{{user.username}}'s Cart</h5><br>
+<div class="container-fluid mt3">
+<div class="row">
+
+    <div id="products" class="col-lg-7 mx-auto">
+    <div class="row mx-auto">
+    {% for object in ob %}
+        <div class="card mx-auto mb-3" style="width: 14rem;">
+        <img class="card-img-top" src="{{object.product.Image.url}}" height="170px" alt="Card image cap">
+            <div class="card-body">
+                <h6 class="card-title">{{object.product.Product_name}}</h6>
+                <h6 class="card-title">₹ {{object.product.Price}} /-</h6>
+                <p class="card-title">{{object.product.Category}}</p>
+                <p class="card-title">Total: ₹ {{object.Total_price}} /-</p>
+                <p class="card-text"></p>
+                <a href="{% url 'minus' object.product.id %}"><button class="btn btn-dark" style="width:50px">-</button></a>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+               <b> {{object.Quantity}}</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="{% url 'add_cart' object.product.id %}"><button class="btn btn-dark" style="width:50px">+</button></a>
+               <br> <br> <a href="{% url 'bynowsingle' object.product.id %}"><button class="btn btn-dark btn-sm btn-block">Buy Now</button></a>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+    </div>
+
+    <div class="col-lg-5 mx-auto">
+        <p>a place on a website that keeps a record of the items that you have
+            chosen to buy from the website, before you actually buy them</p>
+       <h6> Items in your cart are-</h6>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+            {% for object in ob %}
+            <tr>
+                <td>{{object.product.Product_name}}</td>
+                <td> {{object.Quantity}}</td>
+                <td>₹ {{object.product.Price}} /-</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="3"><hr></td>
+            </tr>
+            <tr>
+                <td colspan="2"><b>Total Cart Value:-</b></td>
+                <td>₹  {{total}} /-</td>
+            </tr>
+        </table>
+
+        <h3><hr></h3>
+
+            <a href="{% url 'buynow' %}"><button class="btn btn-primary">Checkout</button></a> &nbsp;&nbsp;
+            <a href="{% url 'clear_cart' %}"><button class="btn btn-danger">Clear Cart</button></a>
+            </div>
+    </div>
+</div>
+</div>
+
+    {% endblock %}

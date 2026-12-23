@@ -1,0 +1,40 @@
+{% extends 'Base.html' %}
+{% load static %}
+    {% block title%}
+    <title>home</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+    {% endblock %}
+{% block body %}<br>
+<!-- Slideshow container -->
+<div class="slideshow-container">
+  <!-- Full-width images with number and caption text -->
+  <div class="mySlides fade">
+    <div class="numbertext">1 / 3</div>
+    <img src="{% static 'laptopee.jpg' %}" style="width:100%;height:300px">
+    <div class="text">We provide wide range of products</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="{% static 'cidss.jpg' %}" style="width:100%;height:300px">
+    <div class="text">Products are pocket friendly</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">3 / 3</div>
+    <img src="{% static 'fruits (2).jpg' %}" style="width:100%;height:300px">
+    <div class="text">We Provide Quality Products</div>
+  </div>
+  <!-- Next and previous buttons -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+<br>
+<!-- The dots/circles -->
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+<center><h1>Welcome to Shopify </h1>
+<p>E-commerce (electronic commerce) is the activity of electronically buying or selling of products on online services or over the Internet. The term was coined and first employed by Dr. Robert Jacobson, Principal Consultant to the California State Assembly's Utilities & Commerce Committee, in the title and text of California's Electronic Commerce Act, carried by the late Commmittee Chairwoman Gwen Moore (D-L.A.) and enacted in 1984. Electronic commerce draws on technologies such as mobile commerce, electronic funds transfer, supply chain management, Internet marketing, online transaction processing, electronic data interchange (EDI), inventory management systems, and automated data collection systems. E-commerce is in turn driven by the technological advances of the semiconductor industry, and is the largest sector of the electronics industry.</p>
+</center><script src="{% static 'myscript.js' %}" type="text/javascript"></script>
+{% endblock %}

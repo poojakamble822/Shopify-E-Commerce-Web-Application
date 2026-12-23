@@ -1,0 +1,49 @@
+{% extends 'Base.html' %}
+{% block title %}
+    <title>register</title>
+{% endblock %}
+{% block body %}
+
+{% load crispy_forms_tags %}<br>
+<center><h5>Complete profile First!</h5></center>
+<form method="post" style="width:30%;margin-left:500px ;" class="jumbotron" id="reg_form"
+      data-state-url="{% url 'load_st' %}" data-city-url="{% url 'load_ct' %}">
+    {% csrf_token %}
+    {{form|crispy}}
+<br>{% for msg in messages %}
+    <div style="color:red">{{msg}}*</div>
+    {% endfor %}
+<input type="submit" class="btn btn-primary" value="Done"><br>
+
+</form>
+<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+<script>
+    $(document).ready(function(){$("#id_country").change(function(){
+    var url = $("#reg_form").attr("data-state-url");
+    var countryId = $(this).val();
+    $.ajax({
+    url:url,
+    data:{'country':countryId},
+    success: function(data){
+    $("#id_state").html(data);
+    }
+    });
+    });
+    });
+
+     $(document).ready(function(){$("#id_state").change(function(){
+    var url = $("#reg_form").attr("data-city-url");
+    var stateId = $(this).val();
+    $.ajax({
+    url:url,
+    data:{'state':stateId},
+    success: function(data){
+    $("#id_city").html(data);
+    }
+    });
+    });
+    });
+
+
+</script>
+{% endblock %}
